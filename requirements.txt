@@ -1,0 +1,22 @@
+# --- Layer 1: Core Intelligence & Orchestration ---
+langgraph
+langchain-core
+langchain-openai
+litellm
+
+# --- Layer 2: Memory & Tools ---
+tavily-python
+qdrant-client
+
+# --- Layer 3: API Infrastructure ---
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+
+# --- Layer 4: Observability & Telemetry ---
+langsmith
+posthog
+
+# --- Layer 5: Frontend UI ---
+streamlit
