@@ -1,12 +1,9 @@
 import operator
-from ctypes import Structure
-from modulefinder import test
-from tempfile import tempdir
 from typing import Annotated, List, TypedDict
 
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
+from langchain_litellm import ChatLiteLLM
 from pydantic import BaseModel, Field
 
 load_dotenv()
@@ -31,8 +28,10 @@ def reporter_node(state: AgentState):
 
     print("--- NODE: REPORTER ACTIVATED ---")
 
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3)
-    structured_llm = llm.with_structured_output(FinalReport)
+    primary_llm = ChatLiteLLM(model="claude-haiku-4-5-20251001", temperature=0.3)
+    fallback_llm = ChatLiteLLM(model="gpt-4o-mini", temperature=0.3)
+    robust_llm = primary_llm.with_fallbacks([fallback_llm])
+    structured_llm = robust_llm.with_structured_output(FinalReport)
 
     prompt = ChatPromptTemplate.from_messages(
         [

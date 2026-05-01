@@ -3,7 +3,7 @@ from typing import Annotated, List, TypedDict
 
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
+from langchain_litellm import ChatLiteLLM
 from pydantic import BaseModel, Field
 
 load_dotenv()
@@ -31,8 +31,13 @@ def critic_node(state: AgentState):
     print("--- NODE: CRITIC ACTIVATED ---")
 
     # we want a deterministic output here so we set temperature to 0.0
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
-    structured_llm = llm.with_structured_output(CriticOutput)
+    # Primary LLM (Anthropic), Secondary LLM (OpenAI)
+    primary_llm = ChatLiteLLM(model="claude-haiku-4-5-20251001", temperature=0)
+    fallback_llm = ChatLiteLLM(model="gpt-4o-mini", temperature=0)
+    robust_llm = primary_llm.with_fallbacks([fallback_llm])
+
+    # Force the LLM to reply strictly according to the Pydantic schema
+    structured_llm = robust_llm.with_structured_output(CriticOutput)
 
     prompt = ChatPromptTemplate.from_messages(
         [

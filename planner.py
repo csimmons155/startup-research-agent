@@ -3,11 +3,7 @@ from typing import Annotated, List, TypedDict
 
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
-
-# ChatOpenAI is a wrapper class that stnadarizes our communication with external LLM APIs so that
-# we don't have to worry about formatting when communicating with OpenAi or Gemini or Anthropic.
-# We could just do so via this class.
-from langchain_openai import ChatOpenAI
+from langchain_litellm import ChatLiteLLM
 
 # Pydantic helps enforce a structured output from external LLMs (instead of allowing text based paragraphs returned)
 from pydantic import BaseModel, Field
@@ -45,12 +41,13 @@ class ResearchPlan(BaseModel):
 def planner_node(state: AgentState):
     print("--- NODE: PLANNER ACTIVATED ---")
 
-    # temperature is set to 0 to turn off the creativity part of the LLM and make it more deterministic
-    # (i.e. just focused on doing what the prompt says)
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    # Primary LLM (Anthropic), Secondary LLM (OpenAI)
+    primary_llm = ChatLiteLLM(model="claude-haiku-4-5-20251001", temperature=0)
+    fallback_llm = ChatLiteLLM(model="gpt-4o-mini", temperature=0)
+    robust_llm = primary_llm.with_fallbacks([fallback_llm])
 
     # Force the LLM to reply strictly according to the Pydantic schema
-    structured_llm = llm.with_structured_output(ResearchPlan)
+    structured_llm = robust_llm.with_structured_output(ResearchPlan)
 
     # Define the system prompt
     # Note: multiple strings are used here instead of a long triple quoted string so that the LLM reads as one line.

@@ -3,6 +3,8 @@ langgraph
 langchain-core
 langchain-openai
 litellm
+langchain-litellm
+anthropic
 
 # --- Layer 2: Memory & Tools ---
 tavily-python
