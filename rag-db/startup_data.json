@@ -1,0 +1,42 @@
+[
+  {
+    "company": "Viz.ai",
+    "location": "San Francisco, CA",
+    "funding": "$252M Total (Series D)",
+    "investors": "Tiger Global, Insight Partners, Kleiner Perkins",
+    "moat": "FDA-cleared AI for stroke detection and care coordination. Directly connects directly to hospital CT scanners to alert neurovascular specialists in minutes.",
+    "source_type": "Internal Analyst Report"
+  },
+  {
+    "company": "Aidoc",
+    "location": "Tel Aviv, Israel",
+    "funding": "$237M Total (Series D)",
+    "investors": "General Catalyst, Square Peg Capital",
+    "moat": "Always-on AI radiology triage. Analyzes medical images directly after the scan to flag acute abnormalities like pulmonary embolisms and brain hemorrhages.",
+    "source_type": "Due Diligence Memo"
+  },
+  {
+    "company": "Butterfly Network",
+    "location": "Burlington, MA",
+    "funding": "Public (NYSE: BFLY) - Former $250M Series D",
+    "investors": "Baillie Gifford, Bill & Melinda Gates Foundation",
+    "moat": "Ultrasound-on-a-chip technology. Replaces piezoelectric crystals with semiconductor chips to create a handheld, smartphone-connected ultrasound probe.",
+    "source_type": "Market Competitor Export"
+  },
+  {
+    "company": "Caption Health",
+    "location": "Brisbane, CA",
+    "funding": "Acquired by GE HealthCare ($53M prior funding)",
+    "investors": "DCVC, Atlantic Bridge",
+    "moat": "AI-guided ultrasound software. Allows medical professionals without specialized ultrasound training to capture diagnostic-quality cardiac images.",
+    "source_type": "M&A Database"
+  },
+  {
+    "company": "Cleerly",
+    "location": "Denver, CO",
+    "funding": "$248M Total (Series C)",
+    "investors": "T. Rowe Price, Fidelity, Vensana Capital",
+    "moat": "AI-enabled digital care pathway for heart disease. Analyzes non-invasive coronary CT angiograms to identify and measure plaque buildup.",
+    "source_type": "Pitchbook Q3 Export"
+  }
+]

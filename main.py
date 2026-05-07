@@ -1,8 +1,10 @@
+import os
 import uuid
 from typing import Dict, Optional
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Security, status
 from fastapi.responses import RedirectResponse
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel
 
 from graph import app as langgraph_engine
@@ -16,6 +18,9 @@ api = FastAPI(
 
 # Temporary in-memory database for storing agent progress in processing requests
 JOBS_DB: Dict[str, Dict] = {}
+
+# For security, we use an API key header to authenticate requests
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=True)
 
 
 # Data model to enforce format for incoming research requests
@@ -59,6 +64,27 @@ def run_research_task(job_id: str, target_niche: str):
         JOBS_DB[job_id]["error"] = f"Error: {str(e)}"
 
 
+def verify_api_key(api_key: str = Security(api_key_header)):
+    """
+    Verifies the API key provided in the request.
+    """
+    expected_api_key = os.getenv("APP_SECRET_KEY")
+
+    if not expected_api_key:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Server configuration error: APP_SECRET_KEY not set",
+        )
+
+    if api_key != expected_api_key:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid API key. Access denied.",
+        )
+
+    return api_key
+
+
 # API endpoints
 @api.get("/")
 async def root():
@@ -69,7 +95,11 @@ async def root():
 
 
 @api.post("/api/research", response_model=JobResponse)
-async def trigger_research(request: ResearchRequest, background_tasks: BackgroundTasks):
+async def trigger_research(
+    request: ResearchRequest,
+    background_tasks: BackgroundTasks,
+    api_key: str = Depends(verify_api_key),
+):
     """
     Receives the target niche, generates unique Job ID, hands off request to background task
     thread, and immediately returns a response with the Job ID.
@@ -91,7 +121,7 @@ async def trigger_research(request: ResearchRequest, background_tasks: Backgroun
 
 
 @api.get("/api/status/{job_id}", response_model=JobResponse)
-async def get_job_status(job_id: str):
+async def get_job_status(job_id: str, api_key: str = Depends(verify_api_key)):
     """
     Allows client to poll for a status update on a job by Job ID.
     """

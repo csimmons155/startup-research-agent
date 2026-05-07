@@ -31,9 +31,9 @@ def route_evaluation(state: AgentState):
         print("    -> ROUTING: Critic node approved. Moving to reporter node.")
         return "route_to_reporter"
 
-    # Condition 2: If context array has more than 15 items, the agent has looped at least 3 times.
+    # Condition 2: If context array has more than 20 items, the agent has looped at least 4 times.
     # In this case, we will forcefully break the loop to prevent infinite API spend.
-    elif len(state.get("context")) >= 15:
+    elif len(state.get("context")) >= 20:
         print(
             f"    -> ROUTING: Context array has {len(state.get('context'))} items. Breaking loop."
         )
@@ -78,7 +78,8 @@ if __name__ == "__main__":
     print("=" * 50 + "\n")
 
     # Test target niche
-    initial_task = "General Purpose Large Language Models (Foundation Models)"
+    # "General Purpose Large Language Models (Foundation Models)"
+    initial_task = "Digital Ad Targeting"
 
     initial_state = {
         "task": initial_task,

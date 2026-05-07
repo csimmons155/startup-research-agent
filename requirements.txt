@@ -9,6 +9,8 @@ anthropic
 # --- Layer 2: Memory & Tools ---
 tavily-python
 qdrant-client
+chromadb
+langchain-chroma
 
 # --- Layer 3: API Infrastructure ---
 fastapi
