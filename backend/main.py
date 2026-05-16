@@ -1,13 +1,20 @@
 import os
 import uuid
+import warnings
 from typing import Dict, Optional
 
+from dotenv import load_dotenv
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Security, status
 from fastapi.responses import RedirectResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel
 
 from graph import app as langgraph_engine
+
+load_dotenv()
+
+# Silence Pydantic serialization warngins from LangSmith tracing
+warnings.filterwarnings("ignore", category=UserWarning, module="pydantic")
 
 # Initialize the web server object
 api = FastAPI(

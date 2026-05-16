@@ -43,7 +43,7 @@ def executor_node(state: AgentState):
             print("[RAG] Querying Internal Proprietary Database...")
             embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
             vector_store = Chroma(
-                persist_directory="./rag-db/internal_db",
+                persist_directory="../rag-db/internal_db",
                 embedding_function=embeddings,
                 collection_metadata={"hnsw:space": "cosine"},
             )

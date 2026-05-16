@@ -1,0 +1,8 @@
+# --- Layer 4: Observability & Telemetry ---
+langsmith
+posthog
+python-dotenv
+
+# --- Layer 5: Frontend UI ---
+streamlit
+requests

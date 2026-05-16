@@ -20,7 +20,3 @@ pydantic
 
 # --- Layer 4: Observability & Telemetry ---
 langsmith
-posthog
-
-# --- Layer 5: Frontend UI ---
-streamlit
