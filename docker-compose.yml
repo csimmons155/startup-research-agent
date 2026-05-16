@@ -1,0 +1,36 @@
+services:
+  # BACKEND AGENT SERVICE
+  fastapi-backend:
+    build:
+      context: ./backend
+    container_name: venture_backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./rag-db:/app/rag-db
+    networks:
+      - venture-net # Plugs the container into our private network
+
+  # FRONTEND UI SERVICE
+  streamlit-frontend:
+    build:
+      context: ./frontend
+    container_name: venture_frontend
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      # OVERRIDE: Tells streamlit to use the internal Docker network to find the backend
+      - BACKEND_URL=http://fastapi-backend:8000
+    depends_on:
+      - fastapi-backend
+    networks:
+      - venture-net
+
+# Virtual private network
+networks:
+  venture-net:
+    driver: bridge # creates isolated bridge for the containters to communicate
