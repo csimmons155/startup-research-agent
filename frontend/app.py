@@ -62,7 +62,7 @@ if generate_button:
 
                 # Generate request to FastAPI backend
                 response = requests.post(
-                    f"http://{BACKEND_URL}/api/research", headers=headers, json=payload
+                    f"{BACKEND_URL}/api/research", headers=headers, json=payload
                 )
 
                 if response.status_code == 200:
@@ -97,7 +97,7 @@ if generate_button:
                             break
 
                         status_res = requests.get(
-                            f"http://{BACKEND_URL}/api/status/{job_id}",
+                            f"{BACKEND_URL}/api/status/{job_id}",
                             headers=headers,
                         )
 
