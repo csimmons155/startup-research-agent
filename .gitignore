@@ -1,0 +1,14 @@
+# Environments
+.venv/
+.env
+
+#Python Cache
+__pycache__/
+*.pyc
+
+#Database files
+*.db
+*.sqlite
+qdrant_storage/
+EOF
+rag-db/internal_db/
